@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gabriela Justiniano — Abogada</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Bebas+Neue&display=swap');
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Space Grotesk', sans-serif; color: #1A1A1A; background: #FAFAFA; }
+
+    .nav { display: flex; justify-content: space-between; align-items: center; padding: 1.2rem 2rem; border-bottom: 1.5px solid #000; position: sticky; top: 0; background: #FAFAFA; z-index: 100; }
+    .nav-logo { font-family: 'Bebas Neue', sans-serif; font-size: 20px; letter-spacing: 2px; }
+    .nav-links { display: flex; gap: 2rem; }
+    .nav-links a { font-size: 13px; font-weight: 500; text-decoration: none; color: #1A1A1A; letter-spacing: 0.5px; transition: color 0.15s; }
+    .nav-links a:hover { color: #E0196F; }
+    .nav-cta { background: #E0196F; color: #fff; padding: 8px 18px; border-radius: 2px; font-size: 13px; font-weight: 700; text-decoration: none; }
+
+    #inicio { display: grid; grid-template-columns: 1fr 1fr; min-height: 520px; border-bottom: 1.5px solid #000; }
+    .hero-left { padding: 3rem 2rem; display: flex; flex-direction: column; justify-content: center; border-right: 1.5px solid #000; }
+    .hero-eyebrow { font-size: 11px; letter-spacing: 3px; font-weight: 700; color: #E0196F; text-transform: uppercase; margin-bottom: 1rem; }
+    .hero-title { font-family: 'Bebas Neue', sans-serif; font-size: 72px; line-height: 0.95; margin-bottom: 1.5rem; }
+    .hero-title .pink { color: #E0196F; }
+    .hero-title .blue { color: #1A5AFF; }
+    .hero-desc { font-size: 15px; line-height: 1.7; color: #555; max-width: 360px; margin-bottom: 2rem; }
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn-primary { background: #1A1A1A; color: #fff; padding: 12px 24px; border-radius: 2px; font-size: 13px; font-weight: 700; text-decoration: none; }
+    .btn-outline { border: 1.5px solid #1A1A1A; color: #1A1A1A; background: transparent; padding: 11px 24px; border-radius: 2px; font-size: 13px; font-weight: 700; text-decoration: none; }
+
+    .hero-right { background: #1A1A1A; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; }
+    .hero-card { padding: 1.5rem; display: flex; flex-direction: column; justify-content: flex-end; border: 0.5px solid #333; }
+    .hero-card:nth-child(1) { background: #E0196F; }
+    .hero-card:nth-child(2) { background: #1A5AFF; }
+    .hero-card:nth-child(3) { background: #FFD600; }
+    .hc-label { font-family: 'Bebas Neue', sans-serif; font-size: 26px; line-height: 1; margin-bottom: 4px; }
+    .hc-sub { font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; opacity: 0.8; }
+    .hc-light { color: #fff; }
+    .hc-dark { color: #000; }
+    .hero-stat { display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    .stat-num { font-family: 'Bebas Neue', sans-serif; font-size: 52px; color: #E0196F; line-height: 1; }
+    .stat-label { font-size: 10px; color: #888; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; text-align: center; margin-top: 4px; }
+
+    #servicios { border-bottom: 1.5px solid #000; }
+    .sec-header { padding: 2rem 2rem 0; display: flex; align-items: baseline; gap: 1rem; }
+    .eyebrow { font-size: 11px; letter-spacing: 3px; font-weight: 700; color: #E0196F; text-transform: uppercase; }
+    .sec-title { font-family: 'Bebas Neue', sans-serif; font-size: 38px; }
+    .service-row { display: grid; grid-template-columns: 60px 1fr auto; align-items: center; gap: 1.5rem; padding: 1.5rem 2rem; border-top: 1px solid #000; cursor: pointer; transition: background 0.2s; }
+    .service-row:hover { background: #E0196F; }
+    .service-row:nth-child(3):hover { background: #1A5AFF; }
+    .service-row:nth-child(4):hover { background: #FFD600; }
+    .service-row:hover .sr-num,
+    .service-row:hover .sr-title,
+    .service-row:hover .sr-arrow { color: #fff; }
+    .service-row:hover .sr-desc { color: rgba(255,255,255,0.8); }
+    .service-row:hover .sr-tag { border-color: rgba(255,255,255,0.5); color: #fff; }
+    .service-row:nth-child(4):hover .sr-num,
+    .service-row:nth-child(4):hover .sr-title,
+    .service-row:nth-child(4):hover .sr-arrow { color: #000; }
+    .service-row:nth-child(4):hover .sr-desc { color: rgba(0,0,0,0.65); }
+    .service-row:nth-child(4):hover .sr-tag { border-color: rgba(0,0,0,0.3); color: #000; }
+    .sr-num { font-family: 'Bebas Neue', sans-serif; font-size: 28px; color: #bbb; transition: color 0.2s; }
+    .sr-title { font-family: 'Bebas Neue', sans-serif; font-size: 30px; letter-spacing: 0.5px; transition: color 0.2s; margin-bottom: 4px; }
+    .sr-desc { font-size: 13px; color: #666; line-height: 1.6; max-width: 480px; }
+    .sr-right { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+    .sr-tags { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+    .sr-tag { font-size: 10px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; padding: 3px 8px; border: 1px solid #1A1A1A; border-radius: 1px; color: #1A1A1A; transition: all 0.2s; }
+    .sr-arrow { font-size: 22px; color: #bbb; transition: color 0.2s, transform 0.2s; }
+    .service-row:hover .sr-arrow { transform: translateX(5px); }
+
+    #sobre-mi { display: grid; grid-template-columns: 1fr 1fr; border-bottom: 1.5px solid #000; }
+    .about-left { padding: 3rem 2rem; border-right: 1.5px solid #000; display: flex; flex-direction: column; justify-content: center; }
+    .about-name { font-family: 'Bebas Neue', sans-serif; font-size: 48px; line-height: 1; margin: 1rem 0; }
+    .about-name span { color: #E0196F; }
+    .about-text { font-size: 14px; line-height: 1.8; color: #555; margin-bottom: 1rem; }
+    .about-badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 0.5rem; }
+    .badge { background: #1A1A1A; color: #fff; font-size: 10px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; padding: 5px 10px; border-radius: 1px; }
+    .badge.inv { background: transparent; border: 1.5px solid #1A1A1A; color: #1A1A1A; }
+    .about-right { background: #1A5AFF; padding: 3rem 2rem; display: flex; flex-direction: column; justify-content: flex-end; }
+    .about-quote { font-family: 'Bebas Neue', sans-serif; font-size: 34px; line-height: 1.05; color: #fff; margin-bottom: 1rem; }
+    .about-attr { font-size: 12px; color: rgba(255,255,255,0.7); letter-spacing: 2px; text-transform: uppercase; font-weight: 700; }
+
+    #contenido { padding: 3rem 2rem; border-bottom: 1.5px solid #000; }
+    .contenido-eyebrow { display: block; font-size: 11px; letter-spacing: 3px; font-weight: 700; color: #E0196F; text-transform: uppercase; margin-bottom: 0.25rem; }
+    .contenido-title { font-family: 'Bebas Neue', sans-serif; font-size: 38px; display: block; }
+    .content-grid { display: grid; grid-template-columns: repeat(3, 1fr); border: 1.5px solid #000; margin-top: 1.5rem; }
+    .content-card { padding: 1.5rem; border-right: 1px solid #000; cursor: pointer; transition: background 0.15s; }
+    .content-card:last-child { border-right: none; }
+    .content-card:hover { background: #f0f0f0; }
+    .cc-type { font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: #E0196F; margin-bottom: 0.75rem; }
+    .cc-title { font-family: 'Bebas Neue', sans-serif; font-size: 20px; line-height: 1.1; margin-bottom: 0.75rem; }
+    .cc-desc { font-size: 12px; line-height: 1.7; color: #666; }
+    .cc-arrow { margin-top: 1rem; font-size: 18px; color: #E0196F; }
+
+    #contacto { display: grid; grid-template-columns: 1fr 1fr; border-bottom: 1.5px solid #000; }
+    .contact-left { background: #E0196F; padding: 3rem 2rem; }
+    .contact-eyebrow { font-size: 11px; letter-spacing: 3px; font-weight: 700; color: rgba(255,255,255,0.7); text-transform: uppercase; }
+    .contact-title { font-family: 'Bebas Neue', sans-serif; font-size: 52px; line-height: 0.95; color: #fff; margin: 1rem 0; }
+    .contact-sub { font-size: 14px; color: rgba(255,255,255,0.85); line-height: 1.7; margin-bottom: 1.5rem; }
+    .contact-btn { background: #fff; color: #E0196F; padding: 12px 24px; border-radius: 2px; font-size: 13px; font-weight: 700; text-decoration: none; display: inline-block; }
+    .contact-right { padding: 3rem 2rem; border-left: 1.5px solid #000; display: flex; flex-direction: column; justify-content: center; gap: 1.5rem; }
+    .contact-item { display: flex; align-items: flex-start; gap: 12px; }
+    .contact-icon { width: 36px; height: 36px; background: #FFD600; border-radius: 2px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 16px; }
+    .ci-label { font-size: 11px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: #888; }
+    .ci-val { font-size: 14px; font-weight: 500; color: #1A1A1A; }
+
+    footer { padding: 1.5rem 2rem; display: flex; justify-content: space-between; align-items: center; border-top: 1.5px solid #000; }
+    .footer-logo { font-family: 'Bebas Neue', sans-serif; font-size: 18px; letter-spacing: 2px; }
+    .footer-copy { font-size: 11px; color: #888; }
+    .footer-social { display: flex; gap: 1rem; }
+    .footer-social a { font-size: 12px; font-weight: 700; letter-spacing: 1px; text-decoration: none; color: #888; }
+    .footer-social a:hover { color: #E0196F; }
+  </style>
+</head>
+<body>
+
+  <nav class="nav">
+    <div class="nav-logo">Gabriela Justiniano</div>
+    <div class="nav-links">
+      <a href="#inicio">Inicio</a>
+      <a href="#servicios">Servicios</a>
+      <a href="#sobre-mi">Sobre mí</a>
+      <a href="#contenido">Contenido</a>
+      <a href="#contacto">Contacto</a>
+    </div>
+    <a href="#contacto" class="nav-cta">Agendar llamada →</a>
+  </nav>
+
+  <section id="inicio">
+    <div class="hero-left">
+      <div class="hero-eyebrow">Abogada · Legal Design · Chile</div>
+      <h1 class="hero-title">
+        DERECHO<br>
+        <span class="pink">EN</span><br>
+        <span class="blue">CLAVE</span><br>
+        DIGITAL
+      </h1>
+      <p class="hero-desc">Propiedad intelectual, derecho tributario y protección de datos con mirada tecnológica. Asesoría que entiende el mundo donde operas.</p>
+      <div class="hero-actions">
+        <a href="#servicios" class="btn-primary">Ver servicios</a>
+        <a href="#contenido" class="btn-outline">Mi contenido</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-card">
+        <div class="hc-label hc-light">PROPIEDAD<br>INTELECTUAL</div>
+        <div class="hc-sub hc-light">Marcas · Derechos de Autor</div>
+      </div>
+      <div class="hero-card">
+        <div class="hc-label hc-light">DERECHO<br>TRIBUTARIO</div>
+        <div class="hc-sub hc-light">Digital · Empresas</div>
+      </div>
+      <div class="hero-card">
+        <div class="hc-label hc-dark">PROTECCIÓN<br>DE DATOS</div>
+        <div class="hc-sub hc-dark">Privacidad · Ley 21.096</div>
+      </div>
+      <div class="hero-card hero-stat">
+        <div class="stat-num">+5</div>
+        <div class="stat-label">años de<br>experiencia</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="servicios">
+    <div class="sec-header">
+      <span class="eyebrow">Servicios</span>
+      <h2 class="sec-title">LO QUE PUEDO HACER POR TI</h2>
+    </div>
+    <div class="service-row">
+      <div class="sr-num">01</div>
+      <div>
+        <div class="sr-title">PROPIEDAD INTELECTUAL</div>
+        <div class="sr-desc">Registro de marcas, protección de obras digitales y licenciamiento para creadores, startups y empresas tecnológicas.</div>
+      </div>
+      <div class="sr-right">
+        <div class="sr-tags"><span class="sr-tag">Marcas</span><span class="sr-tag">Derechos de autor</span><span class="sr-tag">Software</span></div>
+        <div class="sr-arrow">→</div>
+      </div>
+    </div>
+    <div class="service-row">
+      <div class="sr-num">02</div>
+      <div>
+        <div class="sr-title">DERECHO TRIBUTARIO DIGITAL</div>
+        <div class="sr-desc">Planificación fiscal para negocios digitales, startups y freelancers. Cumplimiento ante el SII y optimización tributaria.</div>
+      </div>
+      <div class="sr-right">
+        <div class="sr-tags"><span class="sr-tag">Startups</span><span class="sr-tag">SII</span><span class="sr-tag">Economía digital</span></div>
+        <div class="sr-arrow">→</div>
+      </div>
+    </div>
+    <div class="service-row">
+      <div class="sr-num">03</div>
+      <div>
+        <div class="sr-title">PROTECCIÓN DE DATOS PERSONALES</div>
+        <div class="sr-desc">Políticas de privacidad, auditorías de cumplimiento y respuesta a incidentes bajo la Ley 21.096 y estándares internacionales.</div>
+      </div>
+      <div class="sr-right">
+        <div class="sr-tags"><span class="sr-tag">Ley 21.096</span><span class="sr-tag">Privacidad</span><span class="sr-tag">Datos personales</span></div>
+        <div class="sr-arrow">→</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="sobre-mi">
+    <div class="about-left">
+      <span class="eyebrow">Sobre mí</span>
+      <div class="about-name">GABRIELA<br><span>JUSTINIANO</span></div>
+      <p class="about-text">Abogada con enfoque tecnológico y vocación por comunicar el derecho de forma clara y accesible. Me especializo en las áreas donde el derecho se cruza con la tecnología, la creatividad y los datos.</p>
+      <p class="about-text">Trabajo con personas, startups y empresas que necesitan asesoría que entienda el mundo donde operan.</p>
+      <div class="about-badges">
+        <span class="badge">Abogada UV</span>
+        <span class="badge inv">Legal Design</span>
+        <span class="badge inv">@soygabrielaw</span>
+      </div>
+    </div>
+    <div class="about-right">
+      <div class="about-quote">"EL DERECHO TAMBIÉN PUEDE SER CLARO, ACCESIBLE Y ESTRATÉGICO."</div>
+      <div class="about-attr">— Gabriela Justiniano · Abogada</div>
+    </div>
+  </section>
+
+  <section id="contenido">
+    <span class="contenido-eyebrow">Contenido</span>
+    <span class="contenido-title">LO ÚLTIMO DEL BLOG</span>
+    <div class="content-grid">
+      <div class="content-card">
+        <div class="cc-type">Propiedad Intelectual</div>
+        <div class="cc-title">TIPOGRAFÍAS Y DERECHOS DE AUTOR: LO QUE DEBES SABER</div>
+        <p class="cc-desc">¿Las fuentes tipográficas están protegidas? Una guía para creativos sobre qué puedes usar y qué no.</p>
+        <div class="cc-arrow">→</div>
+      </div>
+      <div class="content-card">
+        <div class="cc-type">Protección de Datos</div>
+        <div class="cc-title">OJO CON LOS DATOS PERSONALES EN TU PLATAFORMA</div>
+        <p class="cc-desc">Los errores más comunes de empresas digitales al tratar datos de usuarios y cómo evitarlos antes de que sea tarde.</p>
+        <div class="cc-arrow">→</div>
+      </div>
+      <div class="content-card">
+        <div class="cc-type">Legal Design</div>
+        <div class="cc-title">ERRORES COMUNES AL REGISTRAR UNA MARCA: PARTE 2</div>
+        <p class="cc-desc">Desde elegir un nombre descriptivo hasta no revisar el registro previo: los errores que arruinan el proceso.</p>
+        <div class="cc-arrow">→</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contacto">
+    <div class="contact-left">
+      <div class="contact-eyebrow">Contacto</div>
+      <div class="contact-title">HABLEMOS<br>DE TU<br>CASO</div>
+      <p class="contact-sub">Agenda una llamada de 30 minutos sin costo para conocer tu situación y ver cómo puedo ayudarte.</p>
+      <a href="mailto:hola@gabrielajustiniano.cl" class="contact-btn">Agendar llamada gratuita →</a>
+    </div>
+    <div class="contact-right">
+      <div class="contact-item">
+        <div class="contact-icon">📸</div>
+        <div><div class="ci-label">Instagram</div><div class="ci-val">@soygabrielaw</div></div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">✉️</div>
+        <div><div class="ci-label">Correo</div><div class="ci-val">hola@gabrielajustiniano.cl</div></div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">📍</div>
+        <div><div class="ci-label">Ubicación</div><div class="ci-val">Santiago, Chile</div></div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-logo">Gabriela Justiniano</div>
+    <div class="footer-copy">© 2026 Gabriela Justiniano — Todos los derechos reservados</div>
+    <div class="footer-social">
+      <a href="https://instagram.com/soygabrielaw" target="_blank">Instagram</a>
+      <a href="#" target="_blank">LinkedIn</a>
+    </div>
+  </footer>
+
+</body>
+</html>
